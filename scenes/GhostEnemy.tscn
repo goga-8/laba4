@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://dp7pxjqdnyihp"]
+
+[ext_resource type="Script" uid="uid://dlsfy6r24ki57" path="res://scripts/ghost/GhostEnemy.cs" id="1_aqq7t"]
+[ext_resource type="Script" uid="uid://txwnv1thdjci" path="res://scripts/ghost/VisibilityComponent.cs" id="2_7tywn"]
+[ext_resource type="Script" uid="uid://bnn11yrcp48vv" path="res://scripts/ghost/MoveComponent.cs" id="3_0sfgo"]
+[ext_resource type="Script" uid="uid://7guhf6e86ujw" path="res://scripts/ghost/DamageComponent.cs" id="4_0sfgo"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_prtjk"]
+transparency = 1
+no_depth_test = true
+albedo_color = Color(1, 1, 1, 0.54901963)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_y36d3"]
+material = SubResource("StandardMaterial3D_prtjk")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y36d3"]
+size = Vector3(1, 2.0668945, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_y36d3"]
+height = 3.6357422
+radius = 3.4624023
+
+[node name="GhostEnemy" type="CharacterBody3D" unique_id=1505180510]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_aqq7t")
+metadata/_custom_type_script = "uid://dlsfy6r24ki57"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=890161709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7176477, 0)
+mesh = SubResource("CapsuleMesh_y36d3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1940013801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7126465, 0)
+shape = SubResource("BoxShape3D_y36d3")
+
+[node name="VisibilityComponent" type="Area3D" parent="." unique_id=1928149909 node_paths=PackedStringArray("targetComponents", "_rayCast")]
+script = ExtResource("2_7tywn")
+targetComponents = [NodePath("../MoveComponent"), NodePath("../DamageComponent")]
+_rayCast = NodePath("RayCast3D")
+metadata/_custom_type_script = "uid://txwnv1thdjci"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisibilityComponent" unique_id=865335165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8178711, 0)
+shape = SubResource("CylinderShape3D_y36d3")
+
+[node name="RayCast3D" type="RayCast3D" parent="VisibilityComponent" unique_id=2126232182]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.187556, 0)
+
+[node name="MoveComponent" type="Node3D" parent="." unique_id=1230136095]
+script = ExtResource("3_0sfgo")
+metadata/_custom_type_script = "uid://bnn11yrcp48vv"
+
+[node name="DamageComponent" type="Node" parent="." unique_id=1514185042]
+script = ExtResource("4_0sfgo")
+metadata/_custom_type_script = "uid://7guhf6e86ujw"

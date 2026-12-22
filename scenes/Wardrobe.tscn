@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cqvoggi481yxn"]
+
+[ext_resource type="Script" uid="uid://dlfdpilbsc5jd" path="res://scripts/Wardrobe.cs" id="1_82s2s"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_82s2s"]
+albedo_color = Color(0.7058824, 0.45882353, 0.18431373, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ex7tr"]
+material = SubResource("StandardMaterial3D_82s2s")
+size = Vector3(0.9579544, 1.4835205, 0.5760498)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b35uj"]
+size = Vector3(0.9692993, 1.4668579, 0.5777588)
+
+[node name="Wardrobe" type="StaticBody3D" unique_id=98683651 node_paths=PackedStringArray("_hidePosition", "_standUpPosition")]
+script = ExtResource("1_82s2s")
+_hidePosition = NodePath("Hide")
+_standUpPosition = NodePath("StandUp")
+metadata/_custom_type_script = "uid://dlfdpilbsc5jd"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=788793600]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.094081044, 0.7055087, -0.16741887)
+mesh = SubResource("BoxMesh_ex7tr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=495653273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08969116, 0.69724894, -0.1671753)
+shape = SubResource("BoxShape3D_b35uj")
+
+[node name="Hide" type="Marker3D" parent="." unique_id=72158527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.30015683, -0.035120606)
+
+[node name="StandUp" type="Marker3D" parent="." unique_id=1165758449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76636344, 0.40753067)

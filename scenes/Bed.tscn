@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://clydmo7arsbm8"]
+
+[ext_resource type="Script" uid="uid://d02nrvxqhj0yf" path="res://scripts/Bed.cs" id="1_t6r4w"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_y36d3"]
+size = Vector3(2.3738098, 0.34570313, 0.9472656)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y36d3"]
+size = Vector3(2.3457031, 0.3696289, 1)
+
+[node name="Bed" type="StaticBody3D" unique_id=693048270 node_paths=PackedStringArray("_hidePosition", "_standUpPosition")]
+script = ExtResource("1_t6r4w")
+_hidePosition = NodePath("Hide")
+_standUpPosition = NodePath("StandUp")
+metadata/_custom_type_script = "uid://d02nrvxqhj0yf"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1075775236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32354653, 0.36399585, 0.018189043)
+mesh = SubResource("BoxMesh_y36d3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1530765974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3232422, 0.37603027, 0)
+shape = SubResource("BoxShape3D_y36d3")
+
+[node name="Hide" type="Marker3D" parent="." unique_id=673651002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8724772, 0)
+
+[node name="StandUp" type="Marker3D" parent="." unique_id=744101720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76636344, 1.06236)
